@@ -1,4 +1,3 @@
-import { LanguageProvider } from "@/components/language-provider"
 import { SiteHeader } from "@/components/site-header"
 import { HeroSection } from "@/components/hero-section"
 import { BenefitsSection } from "@/components/benefits-section"
@@ -9,7 +8,7 @@ import { Footer } from "@/components/footer"
 
 export default function LandingPage() {
   return (
-    <LanguageProvider>
+    <>
       <SiteHeader />
       <main className="min-h-screen">
         <HeroSection />
@@ -19,6 +18,6 @@ export default function LandingPage() {
         <CtaSection />
         <Footer />
       </main>
-    </LanguageProvider>
+    </>
   )
 }

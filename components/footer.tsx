@@ -7,12 +7,12 @@ export function Footer() {
   const { t } = useLanguage()
 
   return (
-    <footer className="bg-card border-t py-12">
+    <footer className="bg-background border-t border-foreground/10 py-14">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo and description */}
           <div className="space-y-4">
-            <div className="text-2xl font-bold text-primary">PILOT</div>
+            <div className="text-2xl font-black tracking-[-0.06em] text-foreground">PILOT</div>
             <p className="text-foreground/70 text-pretty">{t.footer.description}</p>
           </div>
 
@@ -22,7 +22,7 @@ export function Footer() {
             <ul className="space-y-2 text-foreground/60">
               {t.footer.product.map((item, index) => (
                 <li key={index}>
-                  <a href="#" className="hover:text-foreground transition-colors">
+                  <a href="#contact" className="hover:text-foreground transition-colors">
                     {item}
                   </a>
                 </li>
@@ -36,7 +36,7 @@ export function Footer() {
             <ul className="space-y-2 text-foreground/60">
               {t.footer.support.map((item, index) => (
                 <li key={index}>
-                  <a href="#" className="hover:text-foreground transition-colors">
+                  <a href="#contact" className="hover:text-foreground transition-colors">
                     {item}
                   </a>
                 </li>

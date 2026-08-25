@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react"
 
 export type Language = "ru" | "en"
 
@@ -9,6 +9,7 @@ type Dict = typeof translations.ru
 export const translations = {
   ru: {
     hero: {
+      eyebrow: "01 · Интеллект автопарка",
       titleBefore: "Революция в ",
       titleHighlight: "мониторинге",
       titleAfter: " транспорта",
@@ -95,11 +96,12 @@ export const translations = {
       support: ["Документация", "Обучение", "Сообщество", "Статус системы"],
       contactTitle: "Контакты",
       location: "Москва, Россия",
-      rights: "© 2024 PILOT. Все права защищены.",
+      rights: "© 2026 PILOT. Все права защищены.",
     },
   },
   en: {
     hero: {
+      eyebrow: "01 · Fleet intelligence",
       titleBefore: "A revolution in vehicle ",
       titleHighlight: "monitoring",
       titleAfter: "",
@@ -184,10 +186,10 @@ export const translations = {
       support: ["Documentation", "Training", "Community", "System status"],
       contactTitle: "Contacts",
       location: "Moscow, Russia",
-      rights: "© 2024 PILOT. All rights reserved.",
+      rights: "© 2026 PILOT. All rights reserved.",
     },
   },
-} as const
+}
 
 type LanguageContextValue = {
   language: Language
@@ -200,6 +202,16 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("ru")
+
+  useEffect(() => {
+    const savedLanguage = window.localStorage.getItem("pilot-language")
+    if (savedLanguage === "ru" || savedLanguage === "en") setLanguage(savedLanguage)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    window.localStorage.setItem("pilot-language", language)
+  }, [language])
 
   const toggleLanguage = useCallback(() => {
     setLanguage((prev) => (prev === "ru" ? "en" : "ru"))

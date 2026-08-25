@@ -5,31 +5,31 @@
 
 :root {
   /* Updated color tokens to use blue primary (#0384c7) and gray-white palette */
-  --background: oklch(1 0 0); /* Pure white */
-  --foreground: oklch(0.3 0 0); /* Dark gray */
-  --card: oklch(0.98 0 0); /* Light gray-white */
-  --card-foreground: oklch(0.3 0 0);
+  --background: oklch(0.975 0.012 92); /* warm mineral */
+  --foreground: oklch(0.19 0.025 255); /* technical ink */
+  --card: oklch(0.995 0.006 92);
+  --card-foreground: oklch(0.19 0.025 255);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3 0 0);
-  --primary: oklch(0.55 0.15 240); /* Blue #0384c7 equivalent */
+  --primary: oklch(0.67 0.205 38); /* signal orange */
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0 0); /* Light gray */
-  --secondary-foreground: oklch(0.3 0 0);
-  --muted: oklch(0.96 0 0); /* Very light gray */
-  --muted-foreground: oklch(0.4 0 0); /* Darker gray for better contrast */
-  --accent: oklch(0.55 0.15 240); /* Blue accent matching primary */
-  --accent-foreground: oklch(1 0 0);
+  --secondary: oklch(0.92 0.018 92);
+  --secondary-foreground: oklch(0.19 0.025 255);
+  --muted: oklch(0.93 0.018 92);
+  --muted-foreground: oklch(0.42 0.025 255);
+  --accent: oklch(0.56 0.105 180); /* telemetry teal */
+  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0 0);
+  --border: oklch(0.82 0.02 255);
   --input: oklch(1 0 0);
-  --ring: oklch(0.55 0.15 240);
+  --ring: oklch(0.67 0.205 38);
   --chart-1: oklch(0.55 0.15 240);
   --chart-2: oklch(0.95 0 0);
   --chart-3: oklch(0.85 0 0);
   --chart-4: oklch(0.3 0 0);
   --chart-5: oklch(1 0 0);
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.3 0 0);
   --sidebar-primary: oklch(0.98 0 0);
@@ -120,7 +120,24 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, oklch(0.19 0.025 255 / 0.08) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.19 0.025 255 / 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .technical-label {
+    font-family: var(--font-geist-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 }
